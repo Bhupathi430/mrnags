@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr.Nags | Design • Develop • Promote • Succeed</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #0056b3; /* Based on logo description */
+            --primary-dark: #003d80;
+            --accent-black: #111111;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9fbfd;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--accent-black);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 60px; /* Adjusted based on typical logo ratios */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .phone-display {
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: var(--accent-black);
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary-blue);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .tagline-banner {
+            display: inline-block;
+            background: var(--accent-black);
+            color: var(--white);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            height: auto;
+        }
+
+        /* --- ABOUT & FOUNDER --- */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .founder-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .founder-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .founder-card .role {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .features-list {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .check-icon {
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* --- SERVICES (STORAGE & DEV) --- */
+        .services {
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        /* --- PRICING --- */
+        .pricing {
+            background-color: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .price-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(0, 86, 179, 0.15);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .price-card:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-black);
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guarantee-box {
+            margin-top: 50px;
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        /* --- BRANCHES --- */
+        .branches {
+            background-color: var(--accent-black);
+            color: var(--white);
+        }
+
+        .branches .section-title {
+            color: var(--white);
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .branch-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .branch-city {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary-blue); /* Using blue to maintain brand identity even on dark bg */
+        }
+
+        .branch-address {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 150px;
+            background-color: #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- RATINGS --- */
+        .ratings {
+            background-color: var(--bg-light);
+        }
+
+        .live-rating-bar {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .rating-stat {
+            text-align: center;
+        }
+
+        .rating-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            overflow: hidden;
+        }
+        
+        .reviewer-info h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        
+        .reviewer-info span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111;
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-blue);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .phone-display {
+                display: none; /* Hide number in nav on mobile to save space */
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <!-- Using the specific image URL provided -->
+                <img src="https://z-cdn-media.chatglm.cn/files/eada3a0d-134a-480d-990e-80c0e891c422.jpeg?auth_key=1879026493-f25d5058c5d74853955bde9175e1eb7e-0-95945c76cf59657579ccd244c993a5e3" alt="Mr.Nags Logo">
+            </div>
+            
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#branches">Branches</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-cta">
+                <a href="tel:8186085181" class="phone-display">
+                    <span>📞</span> 81860 85181
+                </a>
+                <div class="menu-toggle" id="menuToggle">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="tagline-banner">DESIGN • DEVELOP • PROMOTE • SUCCEED</span>
+                <h1>Build Your Digital Presence With <span>Mr.Nags</span></h1>
+                <p>We create stunning, high-performance websites that help your business grow. From small shops to large enterprises, we build your success online.</p>
+                <a href="#pricing" class="btn btn-primary">Get Started</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder for a clean web design illustration -->
+                <img src="https://picsum.photos/seed/webdesign/600/400" alt="Website Design Concept">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="founder-card">
+                    <h3>Naga Charan Swarna</h3>
+                    <span class="role">Founder & CEO</span>
+                    <p>Leading the vision of Mr.Nags with a passion for digital excellence and customer satisfaction.</p>
+                </div>
+                <div class="about-text">
+                    <span class="section-subtitle">Who We Are</span>
+                    <h2 class="section-title">Expert Web Creation Services</h2>
+                    <p>At Mr.Nags, we don't just build websites; we build digital experiences. Founded by Naga Charan Swarna, our agency is dedicated to providing top-tier web solutions across India.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item"><span class="check-icon">✓</span> Custom Design</div>
+                        <div class="feature-item"><span class="check-icon">✓</span> Secure Hosting</div>
+                        <div class="feature-item"><span class="check-icon">✓</span> Mobile Responsive</div>
+                        <div class="feature-item"><span class="check-icon">✓</span> SEO Friendly</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section-padding services">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">What We Do</span>
+                <h2 class="section-title">Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Website Creation</h3>
+                    <p>Professional, clean, and modern websites tailored to your brand identity.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>Storage System</h3>
+                    <p>Reliable cloud storage and high-speed hosting solutions to keep your data safe and accessible.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Promotion</h3>
+                    <p>Digital marketing strategies to help your website reach the right audience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="section-padding pricing">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Our Plans</span>
+                <h2 class="section-title">Transparent Pricing</h2>
+                <p style="color:var(--text-light)">Choose the best package for your business needs.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic Plan -->
+                <div class="price-card">
+                    <div class="plan-name">Basic Package</div>
+                    <div class="price">₹7,000</div>
+                    <ul class="plan-features">
+                        <li>✓ 1 - 3 Page Website</li>
+                        <li>✓ Mobile Responsive</li>
+                        <li>✓ Basic Contact Form</li>
+                        <li>✓ Ideal for Small Shops</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Choose Basic</a>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="price-card featured">
+                    <div style="background:var(--primary-blue); color:white; padding:5px; position:absolute; top:0; left:0; width:100%; font-size:0.8rem;">POPULAR</div>
+                    <div class="plan-name" style="margin-top:15px;">Standard Package</div>
+                    <div class="price">₹15,000</div>
+                    <ul class="plan-features">
+                        <li>✓ 5 - 8 Page Website</li>
+                        <li>✓ Advanced Design</li>
+                        <li>✓ SEO Optimization</li>
+                        <li>✓ For Growing Businesses</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Choose Standard</a>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="price-card">
+                    <div class="plan-name">Premium Package</div>
+                    <div class="price">₹50,000+</div>
+                    <p style="font-size:0.9rem; color:#888; margin-bottom:20px;">Up to ₹2,00,000</p>
+                    <ul class="plan-features">
+                        <li>✓ Custom E-commerce</li>
+                        <li>✓ Brand Identity Design</li>
+                        <li>✓ Advanced Storage System</li>
+                        <li>✓ For Professional Brands</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Get Quote</a>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="guarantee-box">
+                    <span style="font-size:1.5rem">🛡️</span>
+                    100% Satisfaction Guarantee
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE RATING SYSTEM -->
+    <section id="reviews" class="section-padding ratings">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Testimonials</span>
+                <h2 class="section-title">Customer Live Ratings</h2>
+            </div>
+
+            <div class="live-rating-bar">
+                <div class="rating-stat">
+                    <div class="rating-number">4.9</div>
+                    <div class="stars">★★★★★</div>
+                    <div>Overall Rating</div>
+                </div>
+                <div class="rating-stat">
+                    <div class="rating-number">500+</div>
+                    <div>Happy Clients</div>
+                </div>
+                <div class="rating-stat">
+                    <div class="rating-number">100%</div>
+                    <div>Uptime Guarantee</div>
+                </div>
+            </div>
+
+            <div class="review-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">
+                            <img src="https://picsum.photos/seed/user1/50/50" alt="User">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Ramesh K.</h4>
+                            <span>Ongole</span>
+                        </div>
+                        <div style="margin-left:auto; color:#ffc107;">★★★★★</div>
+                    </div>
+                    <p>"Mr.Nags created an excellent website for my shop. The storage system is very fast. Highly recommended!"</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">
+                            <img src="https://picsum.photos/seed/user2/50/50" alt="User">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Anita R.</h4>
+                            <span>Salem</span>
+                        </div>
+                        <div style="margin-left:auto; color:#ffc107;">★★★★★</div>
+                    </div>
+                    <p>"Professional service by Naga Charan Swarna and his team. The design was exactly what I needed for my brand."</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">
+                            <img src="https://picsum.photos/seed/user3/50/50" alt="User">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Sai Teja</h4>
+                            <span>Hyderabad</span>
+                        </div>
+                        <div style="margin-left:auto; color:#ffc107;">★★★★☆</div>
+                    </div>
+                    <p>"Great value for the price. The standard package helped my business grow online significantly."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANCHES SECTION -->
+    <section id="branches" class="section-padding branches">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Find Us</span>
+                <h2 class="section-title">Our Branches</h2>
+            </div>
+            
+            <div class="branches-grid">
+                <!-- Branch 1 -->
+                <div class="branch-card">
+                    <h3 class="branch-city">Ongole</h3>
+                    <p class="branch-address">Andhra Pradesh, India</p>
+                    <a href="tel:8186085181" style="color:white; text-decoration:underline;">Call: 81860 85181</a>
+                    <div class="map-placeholder" style="margin-top:20px;">
+                        Map View: Ongole Branch
+                    </div>
+                </div>
+
+                <!-- Branch 2 -->
+                <div class="branch-card">
+                    <h3 class="branch-city">Salem</h3>
+                    <p class="branch-address">Tamil Nadu, India</p>
+                    <a href="tel:8186085181" style="color:white; text-decoration:underline;">Call: 81860 85181</a>
+                    <div class="map-placeholder" style="margin-top:20px;">
+                        Map View: Salem Branch
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Mr.Nags</h4>
+                    <p style="color:#aaa; margin-bottom:20px;">Design • Develop • Promote • Succeed. Your trusted partner for digital growth.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About CEO</a></li>
+                        <li><a href="#pricing">Packages</a></li>
+                        <li><a href="#reviews">Ratings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📞 81860 85181</li>
+                        <li>📍 Ongole, Andhra Pradesh</li>
+                        <li>📍 Salem, Tamil Nadu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2023 Mr.Nags. All Rights Reserved. Founder: Naga Charan Swarna.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Simple star rating interactivity simulation
+        const stars = document.querySelectorAll('.stars');
+        stars.forEach(starContainer => {
+            starContainer.style.cursor = 'default';
+        });
+
+        // Add smooth reveal effect on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Apply animation styles to sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
